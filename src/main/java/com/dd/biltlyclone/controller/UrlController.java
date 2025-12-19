@@ -1,6 +1,6 @@
 package com.dd.biltlyclone.controller;
 
-import com.dd.biltlyclone.controller.dto.UrlRequestResponseDto;
+import com.dd.biltlyclone.dto.UrlRequestResponseDto;
 import com.dd.biltlyclone.service.UrlService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
@@ -21,8 +21,8 @@ public class UrlController {
 
     @PostMapping("/shorten")
     public ResponseEntity<UrlRequestResponseDto> generateShortUrl(@Valid @RequestBody UrlRequestResponseDto url){
-        String shortUrl = urlService.generateShortUrl(url.getUrl());
-        return ResponseEntity.ok().body(new UrlRequestResponseDto(shortUrl));
+        UrlRequestResponseDto shortUrl = urlService.generateShortUrl(url.getUrl());
+        return ResponseEntity.ok().body(shortUrl);
     }
 
     @GetMapping("/{shortUrl}")

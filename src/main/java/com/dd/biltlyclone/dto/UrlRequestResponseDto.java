@@ -1,10 +1,9 @@
-package com.dd.biltlyclone.controller.dto;
+package com.dd.biltlyclone.dto;
 
 
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 
 @Getter
 @AllArgsConstructor
