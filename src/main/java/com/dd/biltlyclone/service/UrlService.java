@@ -4,6 +4,7 @@ import com.dd.biltlyclone.dto.UrlRequestDto;
 import com.dd.biltlyclone.dto.UrlResponseDto;
 import com.dd.biltlyclone.entity.Url;
 import com.dd.biltlyclone.repository.UrlRepository;
+import com.dd.biltlyclone.utils.Base62Encoder;
 import io.seruco.encoding.base62.Base62;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
@@ -18,27 +19,20 @@ import java.util.Optional;
 public class UrlService {
 
     private final UrlRepository urlRepository;
-    private static final Base62 BASE62 = Base62.createInstance();
-
-    public UrlService(UrlRepository urlRepository){
+    private final UrlCounterService counterService;
+    private final Base62Encoder encoder;
+    public UrlService(UrlRepository urlRepository, UrlCounterService counterService, Base62Encoder encoder){
         this.urlRepository = urlRepository;
+        this.counterService = counterService;
+        this.encoder = encoder;
     }
 
     public UrlResponseDto generateShortUrl(UrlRequestDto request){
         String shortUrl = null;
         String longUrl = request.getLongUrl();
 
-        try{
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hash = digest.digest(longUrl.getBytes(StandardCharsets.UTF_8));
-
-            byte[] trunc = new byte[6];
-            System.arraycopy(hash,0,trunc,0,6);
-
-            shortUrl=  new String(BASE62.encode(trunc), StandardCharsets.UTF_8);
-        } catch (Exception e){
-            throw new RuntimeException(e);
-        }
+        long id = counterService.getNextId();
+        shortUrl = encoder.encode(id);
 
         Url dbEntry = new Url();
         dbEntry.setShortUrl(shortUrl);
