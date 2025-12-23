@@ -7,7 +7,7 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class UrlRequestResponseDto {
+public class UrlResponseDto {
 
     @NotBlank
     private String url;

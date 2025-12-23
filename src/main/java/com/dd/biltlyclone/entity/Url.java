@@ -32,4 +32,7 @@ public class Url {
     @NotNull
     private LocalDate createdOn;
 
+    @NotNull
+    private LocalDate expirationDate;
+
 }
