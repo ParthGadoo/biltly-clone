@@ -52,10 +52,17 @@ public class UrlService {
         return new UrlResponseDto(shortUrl);
     }
     public UrlResponseDto getLongUrl(String shortUrl){
-        log.info("shortUrl : {}", shortUrl);
         Optional<Url> longUrl = urlRepository.findByShortUrl(shortUrl);
-        return longUrl.map(url -> new UrlResponseDto(url.getLongUrl())).orElse(null);
-
+        if(longUrl.isEmpty()){
+            return null;
+        }
+        LocalDate currentDate = LocalDate.now();
+        LocalDate urlExpirationDate = longUrl.get().getExpirationDate();
+        if(currentDate.isAfter(urlExpirationDate)){
+            urlRepository.delete(longUrl.get());
+            return null;
+        }
+        return new UrlResponseDto(longUrl.get().getLongUrl());
     }
 
     public UrlResponseDto getShortUrl(String longUrl){

@@ -36,14 +36,17 @@ public class UrlController {
     public ResponseEntity<UrlResponseDto> getLongUrl(@PathVariable String shortUrl){
 
        UrlResponseDto longUrl = urlService.getLongUrl(shortUrl);
-       if(longUrl == null){
+        if(longUrl == null){
            return ResponseEntity.status(HttpStatus.NOT_FOUND)
                    .body(null);
        }
-//        return ResponseEntity.status(HttpStatus.FOUND)
-//                .location(URI.create(longUrl.getUrl()))
-//                .build();
-        return ResponseEntity.status(HttpStatus.OK)
-                .body(new UrlResponseDto(longUrl.getUrl()));
+       String stringLongUrl = longUrl.getUrl();
+
+        if (!stringLongUrl.startsWith("http://") && !stringLongUrl.startsWith("https://")) {
+            stringLongUrl = "https://" + stringLongUrl;
+        }
+        return ResponseEntity.status(HttpStatus.MOVED_PERMANENTLY)
+                .location(URI.create(stringLongUrl))
+                .build();
     }
 }
