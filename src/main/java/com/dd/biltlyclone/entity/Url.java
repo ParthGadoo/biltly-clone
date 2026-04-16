@@ -12,7 +12,8 @@ import java.util.UUID;
 @Table(
         name = "url",
         indexes = {
-                @Index(name="idx_short_url", columnList = "shortUrl", unique = true)
+                @Index(name="idx_short_url", columnList = "shortUrl", unique = true),
+                @Index(name="idx_long_url", columnList = "longUrl")
         }
 )
 @Getter
